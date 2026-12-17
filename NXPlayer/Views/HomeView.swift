@@ -48,6 +48,11 @@ struct HomeView: View {
                 }
             }
         }
+        .task {
+            if store.items.count <= 6 {
+                await store.refreshFromAPI()
+            }
+        }
     }
 
     private var header: some View {
@@ -55,8 +60,12 @@ struct HomeView: View {
             Text("想看什么，就搜什么")
                 .font(.largeTitle).fontWeight(.bold)
                 .foregroundColor(Theme.text)
-            Text("共 \(store.items.count) 部 · 点击卡片播放")
-                .font(.subheadline).foregroundColor(Theme.sub)
+            HStack(spacing: 6) {
+                Image(systemName: "dot.radiowaves.left.and.right")
+                    .font(.caption).foregroundColor(Theme.accent)
+                Text("片源：\(store.currentSourceName) · 共 \(store.items.count) 部")
+                    .font(.subheadline).foregroundColor(Theme.sub)
+            }
         }
         .padding(.horizontal)
     }
